@@ -1,0 +1,12 @@
+{
+  "name": "GeeFit Global Foundation — Fight Hunger",
+  "short_name": "GeeFit Foundation",
+  "description": "GeeFit Global Foundation — serving food for needy people. Together we can end hunger.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf5e9",
+  "theme_color": "#15532e",
+  "icons": [
+    { "src": "assets/brand/mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
