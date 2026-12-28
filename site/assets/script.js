@@ -8,11 +8,13 @@ document.addEventListener("DOMContentLoaded", () => {
     toggle.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "✕" : "☰";
     });
     nav.querySelectorAll("a").forEach(a =>
       a.addEventListener("click", () => {
         nav.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
+        toggle.textContent = "☰";
       })
     );
   }
@@ -39,62 +41,80 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  /* ---- scroll reveals ---- */
+  const revealEls = document.querySelectorAll(".rise, .reveal-title, .zoom");
+
   if (reduced || !("IntersectionObserver" in window)) {
-    document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
-    return;
+    revealEls.forEach(el => el.classList.add("in"));
+  } else {
+    // stagger items that share a parent (grids, rows)
+    const groups = new Map();
+    revealEls.forEach(el => {
+      if (!el.classList.contains("rise")) return;
+      const p = el.parentElement;
+      const arr = groups.get(p) || [];
+      arr.push(el);
+      groups.set(p, arr);
+    });
+    groups.forEach(arr => {
+      if (arr.length < 2) return;
+      arr.forEach((el, i) => { el.style.transitionDelay = Math.min(i, 5) * 80 + "ms"; });
+    });
+
+    const show = el => { el.classList.add("in"); io.unobserve(el); };
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < innerHeight) show(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+    revealEls.forEach(el => io.observe(el));
+
+    // safety net so nothing stays hidden after a fast scroll / anchor jump
+    let sweeping = false;
+    const sweep = () => {
+      sweeping = false;
+      document.querySelectorAll(".rise:not(.in), .reveal-title:not(.in), .zoom:not(.in)").forEach(el => {
+        if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in");
+      });
+    };
+    const queueSweep = () => { if (!sweeping) { sweeping = true; requestAnimationFrame(sweep); } };
+    window.addEventListener("scroll", queueSweep, { passive: true });
+    window.addEventListener("load", queueSweep);
+    queueSweep();
   }
-
-  /* ---- scroll reveal ---- */
-  const targets = document.querySelectorAll(
-    ".section-head, .card, .stat-strip, .chain-step, .panel, .cta-band, .info-card, .split-media"
-  );
-  const show = el => { el.classList.add("in"); revealer.unobserve(el); };
-  const revealer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting || entry.boundingClientRect.top < innerHeight) show(entry.target);
-    });
-  }, { rootMargin: "0px 0px -6% 0px", threshold: 0 });
-  targets.forEach((el, i) => {
-    el.classList.add("reveal");
-    el.style.transitionDelay = (i % 4) * 70 + "ms";
-    revealer.observe(el);
-  });
-
-  // Safety net so nothing stays hidden after a fast scroll / anchor jump.
-  let sweeping = false;
-  const sweep = () => {
-    sweeping = false;
-    document.querySelectorAll(".reveal:not(.in)").forEach(el => {
-      if (el.getBoundingClientRect().top < innerHeight) show(el);
-    });
-  };
-  const queueSweep = () => { if (!sweeping) { sweeping = true; requestAnimationFrame(sweep); } };
-  window.addEventListener("scroll", queueSweep, { passive: true });
-  window.addEventListener("resize", queueSweep, { passive: true });
-  window.addEventListener("load", queueSweep);
-  document.addEventListener("visibilitychange", queueSweep);
-  queueSweep();
 
   /* ---- count up the stat numerals ---- */
   document.querySelectorAll(".stat .num[data-to]").forEach(el => {
+    const run = () => {
+      const target = parseFloat(el.dataset.to);
+      const unit = el.querySelector(".u");
+      const unitHTML = unit ? unit.outerHTML : "";
+      const start = performance.now(), dur = 1400;
+      const tick = now => {
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.innerHTML = Math.round(target * eased) + unitHTML;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    if (reduced || !("IntersectionObserver" in window)) return;
     const counter = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         obs.unobserve(el);
-        const target = parseFloat(el.dataset.to);
-        const unit = el.querySelector(".u");
-        const unitHTML = unit ? unit.outerHTML : "";
-        const start = performance.now(), dur = 1000;
-        const tick = now => {
-          const p = Math.min((now - start) / dur, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          const val = Math.round(target * eased);
-          el.firstChild && (el.innerHTML = val + unitHTML);
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
+        run();
       });
     }, { threshold: 0.5 });
     counter.observe(el);
   });
+
+  /* ---- pause the mission-band video when off-screen (saves battery/data) ---- */
+  const bgVid = document.querySelector(".mission-band video");
+  if (bgVid && "IntersectionObserver" in window) {
+    const vio = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) bgVid.play().catch(()=>{}); else bgVid.pause(); });
+    }, { threshold: 0.1 });
+    vio.observe(bgVid);
+  }
 });
