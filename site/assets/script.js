@@ -109,6 +109,20 @@ document.addEventListener("DOMContentLoaded", () => {
     counter.observe(el);
   });
 
+  /* ---- hero background video: fade in when playing; respect reduced motion ---- */
+  const heroVid = document.querySelector(".hero-media video");
+  if (heroVid) {
+    if (reduced) {
+      heroVid.removeAttribute("autoplay");
+      heroVid.pause();
+    } else {
+      const showHero = () => heroVid.classList.add("ready");
+      if (heroVid.readyState >= 3) showHero();
+      heroVid.addEventListener("playing", showHero, { once: true });
+      heroVid.addEventListener("loadeddata", () => heroVid.play().catch(()=>{}), { once: true });
+    }
+  }
+
   /* ---- pause the mission-band video when off-screen (saves battery/data) ---- */
   const bgVid = document.querySelector(".mission-band video");
   if (bgVid && "IntersectionObserver" in window) {
