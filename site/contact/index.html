@@ -4,17 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact — GeeFit Global Foundation</title>
-<meta name="description" content="Get in touch with GeeFit Global Foundation — email, phone and a message form.">
+<meta name="description" content="Get in touch with GeeFit Global Foundation — email, phone, our Bengaluru office and a message form. We'd love to hear from you.">
 <link rel="icon" type="image/svg+xml" href="../assets/brand/mark.svg">
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#15532e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/styles.css?v=2">
+<link rel="stylesheet" href="../assets/styles.css?v=4">
 <script>document.documentElement.className += " js";</script>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 
 <header class="site">
   <div class="nav-inner">
@@ -37,53 +38,83 @@
 </header>
 
 <section class="page-hero">
-  <img src="../assets/img/share.jpg" alt="Hands passing a warm bowl of food">
+  <img src="../assets/img/share.jpg?v=4" alt="A volunteer serving a traditional Indian thali">
   <div class="wrap">
     <div class="crumb rise"><a href="../">Home</a> · Contact</div>
     <span class="kicker rise">Contact</span>
     <h1 class="rise">Let's talk.</h1>
-    <p class="rise">Questions, offers of help, or partnership ideas — we'd love to hear from you.</p>
+    <p class="rise">Questions, offers of help, or partnership ideas — reach us directly, or send a message and the team will get back to you.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="info-grid">
-      <div class="info-card rise">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
-        <h3>Email</h3>
-        <a href="mailto:geefitglobalfoundation@gmail.com">geefitglobalfoundation@gmail.com</a>
+    <div class="contact-grid">
+
+      <!-- enquiry form -->
+      <div class="detail-card rise">
+        <span class="kicker">Send a message</span>
+        <h2 style="margin-bottom:8px">Write to us.</h2>
+        <p style="margin-bottom:24px">Volunteering, a partnership, donated supplies, or just a question — tell us a little and we'll reply soon.</p>
+        <form data-stub class="form-grid" style="max-width:none">
+          <div class="row">
+            <div><label for="name">Name</label><input id="name" type="text" required></div>
+            <div><label for="email">Email</label><input id="email" type="email" required></div>
+          </div>
+          <div class="row">
+            <div><label for="phone">Phone (optional)</label><input id="phone" type="tel"></div>
+            <div><label for="topic">I'm writing about</label>
+              <select id="topic">
+                <option>Volunteering</option>
+                <option>Partnership / supplies</option>
+                <option>General enquiry</option>
+                <option>Press</option>
+                <option>Something else</option>
+              </select>
+            </div>
+          </div>
+          <div><label for="msg">Message</label><textarea id="msg" rows="5" required></textarea></div>
+          <button type="submit" class="btn primary">Send message</button>
+          <p class="form-note" hidden></p>
+        </form>
       </div>
-      <div class="info-card rise">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></div>
-        <h3>Phone</h3>
-        <a href="tel:+919482529566">+91 94825 29566</a>
+
+      <!-- reach-us details + map -->
+      <div class="reveal-right">
+        <div class="detail-card" style="margin-bottom:22px">
+          <span class="kicker">Reach us directly</span>
+          <div class="detail-list">
+            <div class="detail-row">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+              <div><div class="k">Email</div><a class="v" href="mailto:geefitglobalfoundation@gmail.com">geefitglobalfoundation@gmail.com</a></div>
+            </div>
+            <div class="detail-row">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></div>
+              <div><div class="k">Phone</div><a class="v" href="tel:+919482529566">+91 94825 29566</a></div>
+            </div>
+            <div class="detail-row">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+              <div><div class="k">Office</div><span class="v">277/A, 1st Floor, 6th Cross Road,<br>Near Madhavan Park, Jayanagar 1st Block,<br>Bengaluru, Karnataka 560&nbsp;011, India</span></div>
+            </div>
+            <div class="detail-row">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+              <div><div class="k">Response</div><span class="v">We usually reply within 2–3 working days.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="map-embed rise">
+          <iframe title="Map of GeeFit Global Foundation, Jayanagar 1st Block, Bengaluru" src="https://www.google.com/maps?q=Jayanagar%201st%20Block%2C%20Bengaluru%20560011&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
       </div>
-      <div class="info-card rise">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
-        <h3>Location</h3>
-        <span class="v">Bengaluru, Karnataka, India</span>
-      </div>
+
     </div>
   </div>
 </section>
 
-<section class="alt">
+<section class="quote-band">
   <div class="wrap">
-    <div class="cta-band rise">
-      <span class="kicker" style="justify-content:center">Send a message</span>
-      <h2>Drop us a line.</h2>
-      <form data-stub class="form-grid">
-        <div class="row">
-          <div><label for="name">Name</label><input id="name" type="text" required></div>
-          <div><label for="email">Email</label><input id="email" type="email" required></div>
-        </div>
-        <div><label for="subject">Subject</label><input id="subject" type="text"></div>
-        <div><label for="msg">Message</label><textarea id="msg" rows="5" required></textarea></div>
-        <button type="submit" class="btn primary">Send message</button>
-        <p class="form-note" hidden></p>
-      </form>
-    </div>
+    <p class="pullquote rise"><span class="q">“</span>A small step by you, a big change for them.<span class="q">”</span></p>
+    <p class="quote-cite rise">Together, we can end hunger</p>
   </div>
 </section>
 
@@ -97,7 +128,7 @@
       <div>
         <h4>Who we are</h4>
         <p>GeeFit Global Foundation (R) — serving food for needy people and building a hunger-free world, one meal at a time.</p>
-        <p>Bengaluru, Karnataka, India</p>
+        <p>Jayanagar 1st Block, Bengaluru, Karnataka 560&nbsp;011, India</p>
       </div>
       <div>
         <h4>Explore</h4>
@@ -119,6 +150,6 @@
   </div>
 </footer>
 
-<script src="../assets/script.js?v=2"></script>
+<script src="../assets/script.js?v=4"></script>
 </body>
 </html>

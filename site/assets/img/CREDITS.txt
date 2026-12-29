@@ -1,13 +1,15 @@
-Photos — Unsplash License (https://unsplash.com/license), free to use, attribution not required but credited:
-serve2.jpg  —  Serving a crowd, India — katyayan gauniyal
-share.jpg  —  Sharing a bowl of food — Dan DeAlmeida
-harvest.jpg  —  Fresh produce, sorting — Joseph Ebinezar
-pack.jpg  —  Volunteers packing food — Joel Muniz
-kitchen.jpg  —  Community kitchen / langar cooking — Ramneek Singh
-hero.jpg  —  Group sharing a meal — Michael Ali
-children.jpg  —  Children, hands together — Debabrata Hazra
-VIDEO (Mixkit Free License, https://mixkit.co/license/#videoFree):
-kitchen-cook.mp4 — Cooking over flame, steam (Mixkit)
+GeeFit Global Foundation — media credits
 
-VIDEO (Pexels License, https://www.pexels.com/license/, free to use, attribution not required):
-serve-hero.mp4 / serve-hero-poster.jpg — Volunteers serving and portioning meals for charity (Pexels, clip 6894109)
+PHOTOS — Pexels License (https://www.pexels.com/license/) and Unsplash License
+(https://unsplash.com/license). Free to use, attribution not required; credited here.
+  serve2.jpg  — Community meal served, Indian hill village — katyayan gauniyal (Unsplash)
+  kitchen.jpg — Community kitchen / langar cooking — Ramneek Singh (Unsplash)
+  harvest.jpg — Night vegetable market, India — Joseph Ebinezar (Unsplash)
+  children.jpg— Two girls, rural India — Debabrata Hazra (Unsplash)
+  share.jpg   — Serving a traditional Indian thali (Pexels 8818723)
+  pack.jpg    — Woman serving a meal to children, India (Pexels 5909876)
+  hero.jpg    — Poster still of the hero video (Pexels 12483187)
+
+VIDEO — Pexels License (https://www.pexels.com/license/). Free to use, attribution not required.
+  serve-hero.mp4 / serve-hero-poster.jpg — Woman receiving food at an Indian community meal (Pexels 12483187)
+  kitchen-cook.mp4 / kitchen-cook-poster.jpg — Serving an Indian thali (Pexels 8811079)

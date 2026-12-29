@@ -27,6 +27,19 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  /* ---- scroll progress bar ---- */
+  const bar = document.querySelector(".scroll-progress");
+  if (bar && !reduced) {
+    const onProg = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    };
+    onProg();
+    window.addEventListener("scroll", onProg, { passive: true });
+    window.addEventListener("resize", onProg, { passive: true });
+  }
+
   /* ---- stub forms (no backend yet: static site) ---- */
   document.querySelectorAll("form[data-stub]").forEach(form => {
     form.addEventListener("submit", e => {
@@ -42,7 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* ---- scroll reveals ---- */
-  const revealEls = document.querySelectorAll(".rise, .reveal-title, .zoom");
+  const revealEls = document.querySelectorAll(".rise, .reveal-title, .zoom, .reveal-left, .reveal-right, .pop");
+  const STAGGER = "rise reveal-left reveal-right pop".split(" ");
 
   if (reduced || !("IntersectionObserver" in window)) {
     revealEls.forEach(el => el.classList.add("in"));
@@ -50,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // stagger items that share a parent (grids, rows)
     const groups = new Map();
     revealEls.forEach(el => {
-      if (!el.classList.contains("rise")) return;
+      if (!STAGGER.some(c => el.classList.contains(c))) return;
       const p = el.parentElement;
       const arr = groups.get(p) || [];
       arr.push(el);
