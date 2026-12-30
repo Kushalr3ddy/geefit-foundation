@@ -133,6 +133,18 @@ nav.primary a[aria-current="page"]{color:var(--green-bright)}
 .hero-media img{animation:kenburns 24s ease-in-out infinite alternate}
 .hero-media video{z-index:1;transform:scale(1.04);transition:opacity .9s ease}
 .hero-media video:not(.ready){opacity:0}
+/* cross-fading hero slideshow */
+.hero-slides .hero-slide{z-index:0;opacity:0;will-change:opacity,transform;animation:heroFade 21s ease-in-out infinite}
+.hero-slides .hero-slide:nth-child(1){animation-delay:0s}
+.hero-slides .hero-slide:nth-child(2){animation-delay:7s}
+.hero-slides .hero-slide:nth-child(3){animation-delay:14s}
+@keyframes heroFade{
+  0%{opacity:0;transform:scale(1.03)}
+  4%{opacity:1}
+  29%{opacity:1}
+  35%{opacity:0;transform:scale(1.12)}
+  100%{opacity:0;transform:scale(1.12)}
+}
 .hero-media::after{
   content:"";position:absolute;inset:0;
   background:
@@ -444,6 +456,8 @@ footer.site a:hover{color:var(--orange-soft)}
   *,::before,::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
   .hero-media img,.page-hero img{animation:none}
+  .hero-slides .hero-slide{animation:none;opacity:0;transform:none}
+  .hero-slides .hero-slide:first-child{opacity:1}
   .js .rise,.js .reveal-title .line>span,.js .zoom{opacity:1;transform:none;clip-path:none}
 }
 
