@@ -87,7 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let sweeping = false;
     const sweep = () => {
       sweeping = false;
-      document.querySelectorAll(".rise:not(.in), .reveal-title:not(.in), .zoom:not(.in)").forEach(el => {
+      document.querySelectorAll(".rise:not(.in), .reveal-title:not(.in), .zoom:not(.in), .reveal-left:not(.in), .reveal-right:not(.in), .pop:not(.in)").forEach(el => {
         if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in");
       });
     };
